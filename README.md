@@ -1,85 +1,85 @@
-# 🚗 Прокат Автомобілів - Веб-сайт резервування
+# 🚗 Car Rental – Reservation Website
 
-Повнофункціональний веб-сайт для управління резерваціями автомобілів, побудований на PHP, HTML, CSS та JSON.
+🇺🇦 [Українська версія](README.uk.md)
 
-## 📋 Вимоги до проекту
+A complete website for managing car reservations, built with PHP, HTML, CSS and JSON.
 
-1. ✅ Логування / реєстрація
-2. ✅ Виведення поточних резервацій
-3. ✅ Перегляд доступного обладнання
-4. ✅ Можливість зарезервувати обладнання
-5. ✅ Скасування резервацій
-6. ✅ Запам'ятовування залогованого користувача
-7. ✅ Можливість виходу користувача
+## 📋 Project requirements
 
-## 🗂️ Структура проекту
+1. ✅ Login / registration
+2. ✅ List of current reservations
+3. ✅ Browsing available vehicles
+4. ✅ Making a reservation
+5. ✅ Cancelling reservations
+6. ✅ Remembering the logged-in user
+7. ✅ Logging out
+
+## 🗂️ Project structure
 
 ```
 Strona samochod/
-├── index.php                 # Головна сторінка
-├── login.php                 # Сторінка логування
-├── register.php              # Сторінка реєстрації
-├── vehicles.php              # Перегляд автомобілів
-├── reserve.php               # Форма резервації
-├── reservations.php          # Мої резервації
-├── profile.php               # Профіль користувача
+├── index.php                 # Home page
+├── login.php                 # Login page
+├── register.php              # Registration page
+├── vehicles.php              # Vehicle list
+├── reserve.php               # Reservation form
+├── reservations.php          # My reservations
+├── profile.php               # User profile
 │
 ├── css/
-│   └── style.css             # Основні стилі (адаптивний дизайн)
+│   └── style.css             # Main styles (responsive)
 │
 ├── includes/
-│   ├── config.php            # Конфігурація та функції
-│   ├── header.php            # Верхня панель навігації
-│   └── footer.php            # Нижній колонтитул
+│   ├── config.php            # Configuration and helper functions
+│   ├── header.php            # Top navigation bar
+│   └── footer.php            # Footer
 │
 ├── api/
-│   ├── logout.php            # Вихід з акаунту
-│   └── cancel_reservation.php# Скасування резервації
+│   ├── logout.php            # Log out
+│   └── cancel_reservation.php# Cancel a reservation
 │
 ├── data/
-│   ├── users.json            # База користувачів
-│   ├── vehicles.json         # База автомобілів
-│   └── reservations.json     # База резервацій
+│   ├── users.json            # Users
+│   ├── vehicles.json         # Vehicles
+│   └── reservations.json     # Reservations
 │
-└── README.md                 # Цей файл
+└── README.md                 # This file
 ```
 
-## 🚀 Установка та запуск
+## 🚀 Installation and running
 
-### Вимоги
-- XAMPP (або будь-який локальний PHP сервер)
+### Requirements
+- XAMPP (or any local PHP server)
 - PHP 7.4+
 
-### Кроки установки
+### Steps
 
-1. **Завантажте XAMPP** (якщо ще не встановлено)
-   - Завантажте з https://www.apachefriends.org/
-   - Встановіть програму
+1. **Install XAMPP** (if you don't have it yet)
+   - Download it from https://www.apachefriends.org/
+   - Install it
 
-2. **Помістіть проект в XAMPP**
-   - Проект уже розташований у `c:\xampp\htdocs\Strona samochod\`
-   - Всі файли вже створені
+2. **Put the project into XAMPP**
+   - Copy the project folder to `c:\xampp\htdocs\Strona samochod\`
 
-3. **Запустіть XAMPP**
-   - Відкрийте XAMPP Control Panel
-   - Натисніть "Start" поруч з Apache та MySQL
+3. **Start XAMPP**
+   - Open the XAMPP Control Panel
+   - Click "Start" next to Apache
 
-4. **Отримайте доступ до сайту**
-   - Відкрийте браузер
-   - Перейдіть на `http://localhost/Strona%20samochod/`
-   - Вас автоматично перенаправить на сторінку логування
+4. **Open the site**
+   - Open a browser
+   - Go to `http://localhost/Strona%20samochod/`
+   - You'll be redirected to the login page
 
-## 👤 Тестові облікові записи
+## 👤 Test account
 
-### Готовий акаунт для тестування:
 - **Email:** test@example.com
-- **Пароль:** password (після хешування)
+- **Password:** password
 
-Ви можете створити новий акаунт через сторінку реєстрації.
+You can also create a new account on the registration page.
 
-## 📊 База даних (JSON)
+## 📊 Data storage (JSON)
 
-Проект використовує JSON файли замість традиційної SQL бази даних для простоти:
+To keep things simple, the project stores data in JSON files instead of an SQL database:
 
 ### users.json
 ```json
@@ -87,7 +87,7 @@ Strona samochod/
   "id": "unique_id",
   "email": "user@example.com",
   "password": "hashed_password",
-  "name": "Ім'я користувача",
+  "name": "User name",
   "phone": "123456789",
   "created_at": "ISO_DATE"
 }
@@ -123,88 +123,84 @@ Strona samochod/
 }
 ```
 
-## 🎨 Функціональність
+## 🎨 Features
 
-### 1. Аутентифікація
-- **Реєстрація:** Нові користувачі можуть зареєструватися
-- **Логування:** Захищене логування з хешуванням пароля (bcrypt)
-- **Сессія:** Запам'ятовування користувача через сессії PHP
-- **Вихід:** Очищення сессії при виході
+### 1. Authentication
+- **Registration:** new users can sign up
+- **Login:** secure login with password hashing (bcrypt)
+- **Session:** the user is remembered via PHP sessions
+- **Logout:** the session is cleared on logout
 
-### 2. Управління автомобілями
-- Перегляд всіх доступних автомобілів
-- Фільтрування недоступних транспортних засобів
-- Детальна інформація про кожен автомобіль
+### 2. Vehicles
+- List of all available cars
+- Unavailable vehicles are filtered out
+- Details for every car
 
-### 3. Резервації
-- **Створення:** Вибір дат та бронювання
-- **Перегляд:** Список всіх резервацій користувача
-- **Скасування:** Можливість скасувати підтверджену резервацію
-- **Розрахунок:** Автоматичний розрахунок ціни
+### 3. Reservations
+- **Create:** pick dates and book
+- **View:** list of all the user's reservations
+- **Cancel:** a confirmed reservation can be cancelled
+- **Pricing:** the total price is calculated automatically
 
-### 4. Профіль користувача
-- Перегляд інформації профілю
-- Редагування імені та номеру телефону
-- Захист електронної пошти від змін
+### 4. User profile
+- View profile information
+- Edit name and phone number
+- Email can't be changed
 
-## 🔒 Безпека
+## 🔒 Security
 
-- ✅ Хешування паролів (bcrypt)
-- ✅ Захист від CSRF через сессії
-- ✅ Валідація даних на сервері
-- ✅ HTML-екранування для запобігання XSS
-- ✅ Перевірка автентифікації на всіх захищених сторінках
+- ✅ Password hashing (bcrypt)
+- ✅ Session-based CSRF protection
+- ✅ Server-side validation
+- ✅ HTML escaping against XSS
+- ✅ Authentication check on every protected page
 
-## 🎯 Основні файли та їх функції
+## 🎯 Main files
 
-| Файл | Функція |
+| File | Purpose |
 |------|---------|
-| `config.php` | Конфігурація, функції роботи з JSON та сессіями |
-| `login.php` | Логування користувача |
-| `register.php` | Реєстрація нового користувача |
-| `index.php` | Головна/дашбоард сторінка |
-| `vehicles.php` | Список доступних автомобілів |
-| `reserve.php` | Форма розширеної резервації |
-| `reservations.php` | Управління резерваціями |
-| `profile.php` | Редагування профілю |
+| `config.php` | Configuration, JSON and session helpers |
+| `login.php` | User login |
+| `register.php` | New user registration |
+| `index.php` | Home / dashboard |
+| `vehicles.php` | Available vehicles |
+| `reserve.php` | Reservation form |
+| `reservations.php` | Managing reservations |
+| `profile.php` | Profile editing |
 
-## 📱 Адаптивний дизайн
+## 📱 Responsive design
 
-- ✅ Мобільна версія (480px)
-- ✅ Планшет версія (768px)
-- ✅ Десктоп версія (1200px+)
-- ✅ Сучасні CSS Grid та Flexbox
+- ✅ Mobile (480px)
+- ✅ Tablet (768px)
+- ✅ Desktop (1200px+)
+- ✅ CSS Grid and Flexbox
 
-## 🐛 Розв'язання проблем
+## 🐛 Troubleshooting
 
-### "Сторінка не знайдена"
-- Переконайтесь, що XAMPP запущено
-- Перевірте URL: `http://localhost/Strona%20samochod/`
+### "Page not found"
+- Make sure XAMPP (Apache) is running
+- Check the URL: `http://localhost/Strona%20samochod/`
 
-### "Помилка бази даних"
-- Переконайтесь, що папка `data/` доступна для запису
-- Перевірте дозволи доступу до файлів
+### "Database error"
+- Make sure the `data/` folder is writable
+- Check the file permissions
 
-### "Помилка при логуванні"
-- Переконайтесь, що ви використовуєте правильну пошту
-- Спробуйте зареєструватися знову
+### "Login error"
+- Make sure you're using the right email
+- Try registering again
 
-## 📝 Додаткові можливості для розширення
+## 📝 Ideas for further development
 
-1. **Інтеграція з MySQL базою даних** замість JSON
-2. **API для мобільного додатку**
-3. **Платіжна система** (Stripe, PayPal)
-4. **Емейл сповіщення** при резервації
-5. **Адміністративна панель** для управління автомобілями
-6. **Система рецензій** та оцінок
-7. **Цифрові контракти** для резервацій
-
-## 📧 Контакти та підтримка
-
-Для питань або проблем зв'яжіться з адміністратором проекту.
+1. **MySQL database** instead of JSON
+2. **API for a mobile app**
+3. **Payments** (Stripe, PayPal)
+4. **Email notifications** for reservations
+5. **Admin panel** for managing vehicles
+6. **Reviews and ratings**
+7. **Digital contracts** for reservations
 
 ---
 
-**Версія:** 1.0  
-**Останнє оновлення:** Січень 2025  
-**Ліцензія:** MIT
+**Version:** 1.0
+**Last updated:** January 2025
+**License:** MIT
