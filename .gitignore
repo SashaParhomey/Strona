@@ -27,4 +27,5 @@ Thumbs.db
 *.nix
 .upm/
 .breakpoints
+.replit
 .replit.nix
